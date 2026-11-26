@@ -1,0 +1,109 @@
+<!doctype html>
+{% load static %}
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DictationDesk</title>
+<link rel="stylesheet" href="{% static 'dictation/app.css' %}?v=9">
+<script>
+// Apply theme before paint (Agro pattern: no flash)
+try {
+  const stored = localStorage.getItem('dictation-theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-bs-theme', stored || (prefersDark ? 'dark' : 'light'));
+} catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="brand">dictation<span>.</span></div>
+    <div class="subtitle">Start listening here, then switch to any app. Keep this window open.</div>
+  </div>
+  <button id="themeToggle" class="icon-btn" title="Toggle light / dark">&#9681; Theme</button>
+</header>
+
+<main class="wrap" id="app">
+
+  <section class="card" id="sessionCard">
+    <div class="row between" style="margin-bottom:8px">
+      <label class="lbl" style="margin:0" for="session">Session</label>
+      <span class="badge" id="sessionStatus">idle</span>
+    </div>
+    <div class="row">
+      <select id="session" class="grow"></select>
+      <button id="refreshSessions" class="btn btn-ghost">Refresh</button>
+    </div>
+    <p class="hint" id="sessionHint">Loading sessions&hellip;</p>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <label class="lbl" for="agent">Agent</label>
+        <select id="agent" style="width:100%"></select>
+      </div>
+      <div>
+        <label class="lbl" for="model">Model</label>
+        <select id="model" style="width:100%"></select>
+      </div>
+    </div>
+    <p class="hint" id="configHint">Pick a session to see its agent and model.</p>
+    <div class="row" style="margin-top:12px">
+      <button id="copy" class="btn btn-ghost">Copy transcript</button>
+      <button id="send" class="btn btn-primary">Send to session</button>
+    </div>
+    <p class="hint">Send posts the transcript as a message into the selected session.</p>
+    <div id="manual" hidden>
+      <label class="lbl" for="prepared">Press Ctrl+C to copy the transcript</label>
+      <textarea id="prepared" readonly></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row between">
+      <div class="row">
+        <button id="toggle" class="btn btn-primary">&#9679; Start listening</button>
+        <button id="clearText" class="btn btn-ghost">Clear text</button>
+      </div>
+      <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="status">Ready.</span></div>
+    </div>
+    <p class="hint">Runs in real Chrome, so speech goes to the browser's service. Microphone permission is required once.</p>
+    <div class="row" style="margin-top:12px">
+      <div>
+        <label class="lbl" for="lang">Speech language</label>
+        <select id="lang">
+          <option value="en-US" selected>English (en-US)</option>
+          <option value="el-GR">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940; (el-GR)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <label class="lbl" for="draft">Transcript <span class="meta">&middot; <span id="words" class="wordcount">0 words</span> &middot; autosaved locally</span></label>
+    <textarea id="draft" placeholder="Press Start listening and speak&hellip;"></textarea>
+    <div id="partial" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="replyCard">
+    <div class="row between">
+      <label class="lbl" style="margin:0" for="reply">Reply <span class="meta" id="replyMeta"></span></label>
+      <label class="hint" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="autoRead"> Read aloud
+      </label>
+    </div>
+    <textarea id="reply" readonly placeholder="The agent's answer appears here&hellip;"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="readReply" class="btn btn-ghost">Read aloud</button>
+      <button id="copyReply" class="btn btn-ghost">Copy reply</button>
+      <button id="stopWait" class="btn btn-ghost" disabled>Stop waiting</button>
+    </div>
+    <p class="hint" id="replyHint">Send a prompt, then this panel fills in with the answer.</p>
+  </section>
+
+  <p class="meta">Django + real Chrome &middot; AgroEcosystem theme &middot; No API key needed.</p>
+</main>
+
+<script src="{% static 'dictation/app.js' %}?v=9"></script>
+</body>
+</html>
