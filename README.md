@@ -100,5 +100,3 @@ curl -X POST http://127.0.0.1:8765/api/opencode \
 ## Notes
 
 - Statics are served by WhiteNoise, so `DEBUG=False` works under waitress.
-- Old approaches (plain HTML + C# helper, Electron + offline Whisper) were removed —
-  this Django version replaces them.
