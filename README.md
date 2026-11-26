@@ -6,12 +6,11 @@ Speech recognition uses the Web Speech API inside **real Chrome**, so no API key
 
 ![stack](https://img.shields.io/badge/Django-waitress-green) ![mic](https://img.shields.io/badge/mic-Web%20Speech-blue)
 
-## Why Django + real Chrome (and not Electron)
+## Why real Chrome
 
-`webkitSpeechRecognition` needs the browser vendor's speech service. Electron ships
-Chromium **without** Google's API key, so recognition always fails there with a
-`network` error ([electron/electron#7749](https://github.com/electron/electron/issues/7749)).
-It cannot be fixed with permissions — the service simply isn't available.
+`webkitSpeechRecognition` needs the browser's built-in speech service. This app
+opens **real Chrome** in app mode (a window without tabs, but the full Chrome
+engine), so dictation works out of the box with no API key.
 
 This app runs Django on `127.0.0.1` and opens **real Chrome** in app mode
 (a window without tabs, but the full Chrome engine), so dictation just works.
